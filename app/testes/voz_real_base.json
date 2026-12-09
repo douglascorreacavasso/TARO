@@ -1,0 +1,413 @@
+{
+ "modelo": "base",
+ "certas": 24,
+ "total": 28,
+ "linhas": [
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "a torre",
+   "ouvido": "Atorre.",
+   "cartas": [
+    "m16"
+   ],
+   "esperado": [
+    "m16"
+   ],
+   "acertou": true,
+   "segundos": 9.92
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "três de espadas",
+   "ouvido": "Três de espadas.",
+   "cartas": [
+    "espadas_03"
+   ],
+   "esperado": [
+    "espadas_03"
+   ],
+   "acertou": true,
+   "segundos": 1.85
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "o sol invertido",
+   "ouvido": "O sol invertido.",
+   "cartas": [
+    "m19"
+   ],
+   "esperado": [
+    "m19"
+   ],
+   "acertou": true,
+   "segundos": 1.51
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "ás de copas",
+   "ouvido": "As de copas.",
+   "cartas": [
+    "copas_01"
+   ],
+   "esperado": [
+    "copas_01"
+   ],
+   "acertou": true,
+   "segundos": 1.51
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "rei de ouros",
+   "ouvido": "Heide o orus.",
+   "cartas": [],
+   "esperado": [
+    "ouros_14"
+   ],
+   "acertou": false,
+   "segundos": 1.73
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "a lua, o mago e a estrela",
+   "ouvido": "A lua, o mago e a estrela.",
+   "cartas": [
+    "m18",
+    "m01",
+    "m17"
+   ],
+   "esperado": [
+    "m18",
+    "m01",
+    "m17"
+   ],
+   "acertou": true,
+   "segundos": 1.62
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "dez de paus e rainha de espadas",
+   "ouvido": "Desde paus e rainha de espadas.",
+   "cartas": [
+    "espadas_13"
+   ],
+   "esperado": [
+    "paus_10",
+    "espadas_13"
+   ],
+   "acertou": false,
+   "segundos": 1.42
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "o enforcado, a morte e a temperança",
+   "ouvido": "O enforcado, a morte e a temperança.",
+   "cartas": [
+    "m12",
+    "m13",
+    "m14"
+   ],
+   "esperado": [
+    "m12",
+    "m13",
+    "m14"
+   ],
+   "acertou": true,
+   "segundos": 1.49
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "valete de copas, cavaleiro de ouros",
+   "ouvido": "Valete de copas, cavaleiro de oros.",
+   "cartas": [
+    "copas_11",
+    "ouros_12"
+   ],
+   "esperado": [
+    "copas_11",
+    "ouros_12"
+   ],
+   "acertou": true,
+   "segundos": 1.55
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "a roda da fortuna e o mundo",
+   "ouvido": "A roda da fortuna e o mundo.",
+   "cartas": [
+    "m10",
+    "m21"
+   ],
+   "esperado": [
+    "m10",
+    "m21"
+   ],
+   "acertou": true,
+   "segundos": 1.47
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "sete de ouros",
+   "ouvido": "Sete de ouros.",
+   "cartas": [
+    "ouros_07"
+   ],
+   "esperado": [
+    "ouros_07"
+   ],
+   "acertou": true,
+   "segundos": 1.53
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "o louco, a sacerdotisa, a imperatriz",
+   "ouvido": "O louco, a sacerdotisa, a imperatriz.",
+   "cartas": [
+    "m00",
+    "m02",
+    "m03"
+   ],
+   "esperado": [
+    "m00",
+    "m02",
+    "m03"
+   ],
+   "acertou": true,
+   "segundos": 2.87
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "oito de espadas e o diabo",
+   "ouvido": "8 de espadas e o diabo.",
+   "cartas": [
+    "espadas_08",
+    "m15"
+   ],
+   "esperado": [
+    "espadas_08",
+    "m15"
+   ],
+   "acertou": true,
+   "segundos": 5.19
+  },
+  {
+   "voz": "Microsoft Maria Desktop",
+   "dito": "dois de copas, cinco de paus, nove de ouros",
+   "ouvido": "Dois de copas, cinco de paus, nove de ouros.",
+   "cartas": [
+    "copas_02",
+    "paus_05",
+    "ouros_09"
+   ],
+   "esperado": [
+    "copas_02",
+    "paus_05",
+    "ouros_09"
+   ],
+   "acertou": true,
+   "segundos": 5.39
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "a torre",
+   "ouvido": "Atorre.",
+   "cartas": [
+    "m16"
+   ],
+   "esperado": [
+    "m16"
+   ],
+   "acertou": true,
+   "segundos": 5.77
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "três de espadas",
+   "ouvido": "Três de espadas.",
+   "cartas": [
+    "espadas_03"
+   ],
+   "esperado": [
+    "espadas_03"
+   ],
+   "acertou": true,
+   "segundos": 5.25
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "o sol invertido",
+   "ouvido": "O sol invertido.",
+   "cartas": [
+    "m19"
+   ],
+   "esperado": [
+    "m19"
+   ],
+   "acertou": true,
+   "segundos": 5.19
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "ás de copas",
+   "ouvido": "As de copas.",
+   "cartas": [
+    "copas_01"
+   ],
+   "esperado": [
+    "copas_01"
+   ],
+   "acertou": true,
+   "segundos": 6.17
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "rei de ouros",
+   "ouvido": "Heide o orus.",
+   "cartas": [],
+   "esperado": [
+    "ouros_14"
+   ],
+   "acertou": false,
+   "segundos": 4.75
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "a lua, o mago e a estrela",
+   "ouvido": "A lua, o mago e a estrela.",
+   "cartas": [
+    "m18",
+    "m01",
+    "m17"
+   ],
+   "esperado": [
+    "m18",
+    "m01",
+    "m17"
+   ],
+   "acertou": true,
+   "segundos": 1.44
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "dez de paus e rainha de espadas",
+   "ouvido": "Desde paus e rainha de espadas.",
+   "cartas": [
+    "espadas_13"
+   ],
+   "esperado": [
+    "paus_10",
+    "espadas_13"
+   ],
+   "acertou": false,
+   "segundos": 1.95
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "o enforcado, a morte e a temperança",
+   "ouvido": "O enforcado, a morte e a temperança.",
+   "cartas": [
+    "m12",
+    "m13",
+    "m14"
+   ],
+   "esperado": [
+    "m12",
+    "m13",
+    "m14"
+   ],
+   "acertou": true,
+   "segundos": 1.34
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "valete de copas, cavaleiro de ouros",
+   "ouvido": "Valete de copas, cavaleiro de oros.",
+   "cartas": [
+    "copas_11",
+    "ouros_12"
+   ],
+   "esperado": [
+    "copas_11",
+    "ouros_12"
+   ],
+   "acertou": true,
+   "segundos": 1.32
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "a roda da fortuna e o mundo",
+   "ouvido": "A roda da fortuna e o mundo.",
+   "cartas": [
+    "m10",
+    "m21"
+   ],
+   "esperado": [
+    "m10",
+    "m21"
+   ],
+   "acertou": true,
+   "segundos": 1.3
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "sete de ouros",
+   "ouvido": "Sete de ouros.",
+   "cartas": [
+    "ouros_07"
+   ],
+   "esperado": [
+    "ouros_07"
+   ],
+   "acertou": true,
+   "segundos": 1.29
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "o louco, a sacerdotisa, a imperatriz",
+   "ouvido": "O louco, a sacerdotisa, a imperatriz.",
+   "cartas": [
+    "m00",
+    "m02",
+    "m03"
+   ],
+   "esperado": [
+    "m00",
+    "m02",
+    "m03"
+   ],
+   "acertou": true,
+   "segundos": 1.57
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "oito de espadas e o diabo",
+   "ouvido": "8 de espadas e o diabo.",
+   "cartas": [
+    "espadas_08",
+    "m15"
+   ],
+   "esperado": [
+    "espadas_08",
+    "m15"
+   ],
+   "acertou": true,
+   "segundos": 1.56
+  },
+  {
+   "voz": "Microsoft Daniel",
+   "dito": "dois de copas, cinco de paus, nove de ouros",
+   "ouvido": "Dois de copas, cinco de paus, nove de ouros.",
+   "cartas": [
+    "copas_02",
+    "paus_05",
+    "ouros_09"
+   ],
+   "esperado": [
+    "copas_02",
+    "paus_05",
+    "ouros_09"
+   ],
+   "acertou": true,
+   "segundos": 1.88
+  }
+ ]
+}

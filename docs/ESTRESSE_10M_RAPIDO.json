@@ -1,0 +1,309 @@
+{
+  "perfis": 50,
+  "casos": 10000000,
+  "falhas": 0,
+  "segundos": 16.284,
+  "escopo": "Validações determinísticas rápidas de funções internas. Não são agentes autônomos nem testes visuais.",
+  "detalhes": [
+    {
+      "perfil": 1,
+      "cenario": "partição",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 2,
+      "cenario": "importação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 3,
+      "cenario": "arquivamento",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 4,
+      "cenario": "reclassificação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 5,
+      "cenario": "ordem",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 6,
+      "cenario": "wilson",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 7,
+      "cenario": "holm",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 8,
+      "cenario": "marcas",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 9,
+      "cenario": "símbolos",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 10,
+      "cenario": "arcanos",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 11,
+      "cenario": "partição",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 12,
+      "cenario": "importação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 13,
+      "cenario": "arquivamento",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 14,
+      "cenario": "reclassificação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 15,
+      "cenario": "ordem",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 16,
+      "cenario": "wilson",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 17,
+      "cenario": "holm",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 18,
+      "cenario": "marcas",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 19,
+      "cenario": "símbolos",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 20,
+      "cenario": "arcanos",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 21,
+      "cenario": "partição",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 22,
+      "cenario": "importação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 23,
+      "cenario": "arquivamento",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 24,
+      "cenario": "reclassificação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 25,
+      "cenario": "ordem",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 26,
+      "cenario": "wilson",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 27,
+      "cenario": "holm",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 28,
+      "cenario": "marcas",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 29,
+      "cenario": "símbolos",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 30,
+      "cenario": "arcanos",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 31,
+      "cenario": "partição",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 32,
+      "cenario": "importação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 33,
+      "cenario": "arquivamento",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 34,
+      "cenario": "reclassificação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 35,
+      "cenario": "ordem",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 36,
+      "cenario": "wilson",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 37,
+      "cenario": "holm",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 38,
+      "cenario": "marcas",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 39,
+      "cenario": "símbolos",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 40,
+      "cenario": "arcanos",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 41,
+      "cenario": "partição",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 42,
+      "cenario": "importação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 43,
+      "cenario": "arquivamento",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 44,
+      "cenario": "reclassificação",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 45,
+      "cenario": "ordem",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 46,
+      "cenario": "wilson",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 47,
+      "cenario": "holm",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 48,
+      "cenario": "marcas",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 49,
+      "cenario": "símbolos",
+      "casos": 200000,
+      "falhas": 0
+    },
+    {
+      "perfil": 50,
+      "cenario": "arcanos",
+      "casos": 200000,
+      "falhas": 0
+    }
+  ]
+}
