@@ -16,7 +16,7 @@ O núcleo portátil não exige bibliotecas externas para iniciar e consultar car
 
 ## Como usar
 
-- No celular, solicitação de paisagem antes da abertura original. Navegadores que não autorizam rotação automática exibem instrução para girar manualmente.
+- No celular, abertura em retrato ou paisagem sem bloqueio. O PIN abre a interface vinculada ao PC; a edição pública permanece local ao navegador.
 - Mesa: arraste, digite cartas, marque pulsos, inverta, anote e leia a síntese. O motor relacional acrescenta padrões entre pares.
 - Biblioteca: Importar / recortar cartas. Informe nome, selecione fotos ou marque vários retângulos, confirme o modelo e associe fotos. Confira faltantes e duplicatas. Na ficha de uma carta com foto, marque regiões, nome, interpretação e fonte.
 - Treino: modalidades antigas preservadas; novas séries Zener multissimbólicas de seis categorias, símbolo+cor e composição de seis. Sorteio independente nas novas séries, sem reposição de um palpite selado.

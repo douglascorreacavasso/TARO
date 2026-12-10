@@ -485,9 +485,14 @@ class ProgramaTaro(Programa):
         stats = T.estatisticas().get('por_carta', {}) if pf == 'doug' else {}
         meus = T.meus_sentidos(pf)
         lista = []
+        from taro.mesa_semantica import estado, resposta
         for i, c in enumerate(cartas):
-            v = T._carta_vista(c['id'], bool(c.get('invertida')), stats if isinstance(stats, dict) else {}, meus)
+            regra = estado(c)
+            v = T._carta_vista(c['id'], regra['invertida'], stats if isinstance(stats, dict) else {}, meus)
             v.pop('svg', None)
+            v.update(regra)
+            v['sentido_tradicional'] = v['sentido']
+            if v.get('meu_sentido'): v['sentido'] = v['meu_sentido']
             pos = tir['posicoes'][i] if tir and i < len(tir['posicoes']) else f'Carta {i + 1}'
             v.update({'ordem': i + 1, 'posicao': pos, 'tags': c.get('tags') or [], 'nota': c.get('nota') or '', 'pulso': c.get('pulso') or '',
                       'brilho': c.get('brilho') or '', 'intensidade': c.get('intensidade') or 0, 'gif': c.get('gif') or '', 'manual': sig_manual.get(c['id'], ''), 'regioes_simbolicas':simbolos.get(c['id'],{}).get('regioes',[])})
@@ -496,7 +501,11 @@ class ProgramaTaro(Programa):
         pares = relacoes(lista)
         resumo = _resumo_tiragem(lista)
         resumo.extend(f"{p['cartas'][0]} ↔ {p['cartas'][1]}: {'; '.join(p['motivos'])}" for p in pares[:12])
-        sn = T._sim_nao([{'id': c['id'], 'invertida': c['invertida']} for c in lista]) if len(lista) >= 1 else None
+        sn = resposta(lista)
+        maiores = [c['nome'] for c in lista if c['escopo']=='geral']
+        menores = [c['nome'] for c in lista if c['escopo']=='especifico']
+        if maiores: resumo.append('Abrangência geral (todos os aspectos da questão): '+', '.join(maiores))
+        if menores: resumo.append('Detalhes específicos da questão: '+', '.join(menores))
         if len(lista) == 1:
             sintese = f"Uma carta só: {lista[0]['nome']}{' invertida' if lista[0]['invertida'] else ''} responde direto: {lista[0]['sentido']}."
         else:
@@ -506,6 +515,8 @@ class ProgramaTaro(Programa):
                        + (f", passa por {', '.join(x['nome'] for x in meio)}" if meio else '')
                        + f" e termina em {z['nome']}{' invertida' if z['invertida'] else ''} ({z['sentido']}).")
         from taro.evolucao import integrar_marcacoes
+        if maiores: sintese += ' Panorama geral: '+', '.join(maiores)+'.'
+        if menores: sintese += ' Especificações: '+', '.join(menores)+'.'
         marcacoes=integrar_marcacoes(lista,T.pulsos())
         if marcacoes['texto']:sintese += ' '+marcacoes['texto']
         termos=[f"{c['nome']}: "+', '.join(r['nome']+(' — '+r['identidade'] if r.get('identidade') else '') for r in c['regioes_simbolicas'][:12]) for c in lista if c['regioes_simbolicas']]

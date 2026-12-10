@@ -12,9 +12,9 @@ from . import cartas as C
 from . import treino as TR
 
 PULSOS_PADRAO = [
-    {"id": "claro", "letra": "C", "nome": "Claro", "sentido": "sim, a favor", "intensidade": False, "teste": False},
-    {"id": "escuro", "letra": "E", "nome": "Escuro", "sentido": "não, contra", "intensidade": False, "teste": False},
-    {"id": "vermelho", "letra": "V", "nome": "Vermelho", "sentido": "emoção forte, tensa (1 a 5)", "intensidade": True, "teste": False},
+    {"id": "claro", "letra": "C", "nome": "Claro", "sentido": "sim, sentido positivo", "intensidade": False, "teste": False},
+    {"id": "escuro", "letra": "E", "nome": "Escuro", "sentido": "não, equivalente à invertida (lado negativo)", "intensidade": False, "teste": False},
+    {"id": "vermelho", "letra": "V", "nome": "Vermelho", "sentido": "intensidade variável (1 a 5); sem sim/não fixo", "intensidade": True, "teste": False},
     {"id": "dourado", "letra": "D", "nome": "Dourado", "sentido": "em teste", "intensidade": False, "teste": True},
 ]
 VISITANTE = "visitante"
@@ -40,7 +40,9 @@ class TreinoAPI:
 
     # ------------------------------------------------------------------ pulsos
     def pulsos(self):
-        return self._ler_arq("pulsos.json", {"pulsos": PULSOS_PADRAO})["pulsos"]
+        salvos = self._ler_arq("pulsos.json", {"pulsos": PULSOS_PADRAO})["pulsos"]
+        por_id = {p['id']:p for p in salvos}
+        return [dict(por_id.get(p['id'],{}), **p) if p['id'] in ('claro','escuro') else por_id.get(p['id'],p) for p in PULSOS_PADRAO] + [p for p in salvos if p['id'] not in {x['id'] for x in PULSOS_PADRAO}]
 
     def salvar_pulso(self, d):
         nome = str(d.get("nome", "")).strip()[:30]
@@ -79,7 +81,7 @@ class TreinoAPI:
             cartas.append({"id": cid, "invertida": bool(c.get("invertida")), "x": float(c.get("x", 0)), "y": float(c.get("y", 0)),
                            "giro": float(c.get("giro", 0)) % 360, "tamanho": max(0.4, min(2.5, float(c.get("tamanho", 1)))),
                            "pulso": str(c.get("pulso", ""))[:20], "intensidade": max(0, min(5, int(c.get("intensidade") or 0))),
-                           "nota": str(c.get("nota", ""))[:300], "ordem": int(c.get("ordem", len(cartas) + 1)), "t": str(c.get("t", ""))[:40],
+                           "nota": str(c.get("nota", ""))[:500], "ordem": int(c.get("ordem", len(cartas) + 1)), "t": str(c.get("t", ""))[:40],
                            # 02/12 (feedback do doug): etiquetas, brilho branco/escuro e figurinha animada na carta
                            "tags": [str(x)[:30] for x in (c.get("tags") or []) if str(x).strip()][:8],
                            "brilho": str(c.get("brilho", "")) if c.get("brilho") in ("branco", "escuro") else "",

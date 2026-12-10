@@ -218,7 +218,10 @@ class Programa:
                 if p.startswith('/saida/'):root=pathlib.Path(prog.saida);p=p[7:]
                 f=(root/p.lstrip('/')).resolve() if p!='/' else root/'index.html'
                 if not f.is_relative_to(root.resolve()) or not f.is_file():return self._responder(404,{'erro':'Não encontrado'})
-                return self._responder(200,f.read_bytes(),mimetypes.guess_type(str(f))[0] or 'application/octet-stream')
+                conteudo=f.read_bytes()
+                if f.name=='index.html' and not self._local():
+                    conteudo=conteudo.replace(b'<body>',b'<body class="celular-vinculado">',1)
+                return self._responder(200,conteudo,mimetypes.guess_type(str(f))[0] or 'application/octet-stream')
             def do_POST(self):
                 if not self._origem():return self._responder(403,{'erro':'Origem inválida'})
                 try:n=int(self.headers.get('Content-Length','0'))
@@ -234,7 +237,7 @@ class Programa:
                         a.append(now)
                         if not hmac.compare_digest(pin,prog.pin):return self._responder(403,{'erro':'PIN inválido. Volte e tente novamente.'})
                         token=secrets.token_urlsafe(32);prog.tokens[token]=now+12*3600
-                    self.send_response(303);self.send_header('Location','/');self.send_header('Set-Cookie',f'taro_remoto={token}; HttpOnly; SameSite=Strict; Path=/');self.end_headers();return
+                    self.send_response(303);self.send_header('Location','/?modo=celular');self.send_header('Set-Cookie',f'taro_remoto={token}; HttpOnly; SameSite=Strict; Path=/');self.end_headers();return
                 if not self._autorizado():return self._responder(403,{'erro':'Sessão inválida; conecte novamente.'})
                 try:
                     d=json.loads(raw);prog._remoto.fora=not self._local()

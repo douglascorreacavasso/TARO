@@ -18,3 +18,41 @@ body[data-tema-taro]{--sub:var(--tema-sub);color:var(--txt);background-color:var
 
 /* Catálogo principal: nunca confinar os formatos à coluna estreita do sorteio. */
 #tirCatalogo .tiragem-galeria{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr));gap:.8rem;padding:.25rem 0}#tirCatalogo .tiragem-modelo{min-height:10rem;padding:.7rem;justify-content:space-between;overflow-wrap:anywhere}#tirCatalogo .tiragem-modelo svg{height:6rem;max-width:100%}.filtros-tiragens{margin:.7rem 0;align-items:end}.filtros-tiragens label{flex:1;min-width:8rem}.filtros-tiragens input,.filtros-tiragens select{width:100%}.tir-preview-grande svg{width:100%;height:min(28dvh,13rem)}.tir-acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.tir-acoes button{min-height:3rem;font-weight:700}.caixa-modal:has(.tir-escolha){width:min(760px,96vw)}#tabAuto[hidden]{display:none!important}@media(max-height:520px) and (orientation:landscape){#tirCatalogo .tiragem-modelo{min-height:7rem}#tirCatalogo .tiragem-modelo svg{height:3.8rem}}
+
+/* Correção menu e celular 10/12: duas faixas independentes, header estável. */
+body.v2 .fita{height:auto;min-height:3.3rem;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}body.v2 .fita>*{flex:none;white-space:nowrap}body.v2 .fita #abas{display:none!important}
+#bolinhas{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:.25rem;box-sizing:border-box}#bolinhasExtras[hidden]{display:none!important}#bolinhasExtras{position:fixed;top:4.4rem;bottom:.9rem;left:6.05rem;width:5.4rem;z-index:7;display:flex;flex-direction:column;align-items:center;gap:.45rem;overflow-y:auto;overflow-x:hidden;padding:.25rem;background:var(--tema-base,#21112e);border:1px solid var(--borda);border-radius:.7rem}#bolinhasExtras .bolinha{animation:none;opacity:1;flex:none}body.v2.mais-bolinhas main{padding-left:12rem}
+body.modo-mobile,body.celular-vinculado{min-width:0;overflow-x:hidden;overflow-y:auto}body.modo-mobile main,body.celular-vinculado main{min-width:0;max-width:100%;box-sizing:border-box}body.modo-mobile .mesa2,body.celular-vinculado .mesa2{grid-template-columns:minmax(0,1fr)}body.modo-mobile .mesa2-lado,body.celular-vinculado .mesa2-lado{grid-column:1;grid-row:auto;min-width:0}body.modo-mobile .mesa2-pergunta,body.celular-vinculado .mesa2-pergunta{flex-wrap:wrap}body.modo-mobile .mesa2-pergunta input,body.celular-vinculado .mesa2-pergunta input{min-width:0}body.modo-mobile #feltro,body.celular-vinculado #feltro{min-height:15rem;touch-action:pan-x pan-y pinch-zoom}body.modo-mobile .barra-ferr,body.celular-vinculado .barra-ferr{flex-wrap:nowrap;overflow-x:auto;min-width:0}.mesa2>*{min-width:0}.mesa2 input,.mesa2 textarea{max-width:100%;box-sizing:border-box}#mFicha textarea{display:block;width:100%;min-height:5rem;resize:vertical}#mFicha .linha{flex-wrap:wrap}#mFicha .opc.on{outline:2px solid var(--a2)}.cm2.pulso-escuro .cm-corpo{box-shadow:0 0 0 3px #c1a4e5,0 0 20px 7px #000;filter:brightness(.85)}.cm2.pulso-claro .cm-corpo{box-shadow:0 0 16px 4px #fff5c9}.cm2.pulso-escuro .pulso{background:#140b22;color:white;border:1px solid white}
+@media(max-height:520px) and (orientation:landscape),(max-width:760px){#bolinhasExtras{top:3.3rem;bottom:.3rem;left:5.15rem;width:4.6rem;gap:.35rem}body.v2.mais-bolinhas main{padding-left:10rem}body.v2 .fita{min-height:3rem}.mesa2-pergunta{flex-wrap:wrap}.mesa2-pergunta input{min-width:0}.mesa2{grid-template-columns:minmax(0,1fr)}.mesa2-lado{grid-column:1;grid-row:auto}}
+@media(max-width:760px) and (orientation:portrait){#bolinhas{top:auto;bottom:0;height:5.1rem;overflow-x:auto;overflow-y:hidden;flex-direction:row;justify-content:flex-start}#bolinhasExtras{top:auto;bottom:5.1rem;left:0;right:0;height:5.1rem;width:auto;flex-direction:row;justify-content:flex-start;overflow-x:auto;overflow-y:hidden}body.v2.mais-bolinhas main{padding-left:.6rem;padding-bottom:11rem}body.v2.mais-bolinhas .rodape{padding-bottom:10.5rem}}
+
+/* O modo vinculado também usa o layout compacto se o navegador solicitar site para computador. */
+body.celular-vinculado .fita{position:sticky;top:0}body.celular-vinculado .bolinha{animation:none;opacity:1}body.celular-vinculado .ferr2{min-height:42px}body.celular-vinculado input,body.celular-vinculado textarea,body.celular-vinculado select{font-size:16px}
+
+.lc-img svg,.lc-img img{transform:rotate(var(--giro-leitura,0deg))}.lc-img.inv svg,.lc-img.inv img{transform:rotate(calc(180deg + var(--giro-leitura,0deg)))}
+
+/* Agenda: os dias são botões nativos, portanto precisam de fundo explícito.
+   Usar a paleta ativa evita o fundo branco do navegador nos temas escuros. */
+#aba-agenda .calendario{grid-template-columns:repeat(7,minmax(0,1fr))}
+#aba-agenda .calendario button.dia{
+  appearance:none;-webkit-appearance:none;min-width:0;
+  background:var(--tema-base,var(--fundo1));
+  background:color-mix(in srgb,var(--tema-base,var(--fundo1)) 76%,var(--tema-painel,var(--fundo2)));
+  color:var(--txt);border-color:var(--borda);
+  border-color:color-mix(in srgb,var(--a2) 36%,transparent);
+  overflow-wrap:anywhere;cursor:pointer;
+}
+#aba-agenda .calendario button.dia.tem{
+  background:var(--tema-painel,var(--fundo2));
+  background:color-mix(in srgb,var(--tema-base,var(--fundo1)) 48%,var(--tema-painel,var(--fundo2)));
+}
+#aba-agenda .calendario button.dia:hover{
+  background:color-mix(in srgb,var(--tema-base,var(--fundo1)) 60%,var(--tema-painel,var(--fundo2)));
+  border-color:var(--a2);
+}
+#aba-agenda .calendario button.dia.hoje{border-color:var(--a2);box-shadow:inset 0 0 0 1px var(--a2)}
+#aba-agenda .calendario button.dia.compromisso{border-color:var(--a2)}
+#aba-agenda .calendario button.dia:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
+#aba-agenda .calendario button.dia small{color:var(--txt)}
+#aba-agenda .calendario button.dia .agenda-astro{color:var(--a2);opacity:1}
+@media(max-width:480px){#aba-agenda .calendario{gap:.2rem}#aba-agenda .calendario button.dia{padding:.2rem;min-height:3.5rem;font-size:.75rem}#aba-agenda .calendario button.dia small{font-size:.65rem}}

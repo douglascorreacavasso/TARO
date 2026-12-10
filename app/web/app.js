@@ -110,7 +110,7 @@ async function carregarInicio() {
   selo.textContent = APP.ini.aprende ? (APP.ini.grafo_local?'grafo local':'aprendendo (GEP)') : 'sem grafo';
   selo.classList.toggle('ok', !!APP.ini.aprende);
   $('#astralEstado').textContent = APP.ini.astral_ligado ? 'Ligado ao ASTRAL (mesmo motor de céu).' : 'ASTRAL não encontrado: usando a conta própria do Sol. ' + (APP.ini.erro_astral || '');
-  $('#rodape').textContent = `Perfil: ${APP.perfil === 'visitante' ? 'Visitante (nada é gravado)' : ($('#nomePerfil').textContent)} · ${APP.ini.aprende ? 'grafo tarot ligado' : 'grafo tarot desligado'} · ${APP.ini.aprende_treino ? 'grafo do motor de treino ligado' : 'motor de treino sem grafo'} · ${window.TARO_WEB?'Navegador · dados locais':'Computador local'}`;
+  $('#rodape').textContent = `Perfil: ${APP.perfil === 'visitante' ? 'Visitante (nada é gravado)' : ($('#nomePerfil').textContent)} · ${APP.ini.aprende ? 'grafo tarot ligado' : 'grafo tarot desligado'} · ${APP.ini.aprende_treino ? 'grafo do motor de treino ligado' : 'motor de treino sem grafo'} · ${window.TARO_WEB?'Navegador · dados locais':(document.body.classList.contains('celular-vinculado')?'Celular vinculado · dados e aprendizado no PC':'Computador local')}`;
   mostrarPerfil();
 }
 

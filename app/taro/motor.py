@@ -455,6 +455,7 @@ class Taro(TreinoAPI, ExerciciosAPI, AulasAPI, NumerosAPI, TiragensPropriasAPI, 
     def salvar_meu_sentido(self, cid, invertida, texto, perfil="doug"):
         if cid not in C.POR_ID:
             raise ValueError("carta desconhecida")
+        self._perfil_ok(perfil)
         texto = str(texto or "").strip()[:500]
         with self.trava:
             m = self.meus_sentidos(perfil)

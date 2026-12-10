@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as t:
    ctx.route('https://taro.test/**',route);page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    page.goto('https://taro.test/');
    if mobile:
-    page.wait_for_selector('#girarTaro',timeout=10000);assert not page.locator('#abertura').count();page.set_viewport_size({'width':844,'height':390})
+    assert page.locator('body').evaluate("e=>e.classList.contains('modo-mobile')")
    page.wait_for_selector('#abertura',timeout=15000);assert not page.locator('#girarTaro').count();page.wait_for_selector('#abertura.pergunta',timeout=10000);page.click('#abPula');page.wait_for_selector('#abertura',state='detached')
    page.locator('[data-bol="tiragens"]').click();page.wait_for_selector('#tirCatalogo .tiragem-modelo');assert page.locator('#sub-catalogo').is_visible() and not page.locator('#sub-tirar').is_visible();assert page.locator('#tirCatalogo [data-layout]').count()==78
    page.locator('#tirCatalogo [data-layout="cruz_celta"]').click();page.wait_for_selector('#tirAuto');assert page.locator('#tirMesa').is_visible();page.click('#tirMesa');page.wait_for_selector('#feltro');page.wait_for_function("document.querySelectorAll('.mesa-slot').length===10");assert page.locator('.cm2').count()==0

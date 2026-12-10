@@ -1,7 +1,7 @@
 /* TARÔ V2 (feedback do doug 02/12/2026, Claude): espaço com estrelas, dourado suave, bolinhas, mesa escura, dado 3D, Zener, pontos. */
 #ceu{position:fixed;inset:0;z-index:-1}
 body.v2{background:#0d0a16}
-body.v2 .fita nav{display:none}body.v2.mostrar-abas .fita nav{display:flex}
+body.v2 .fita nav{display:none!important}
 body.v2 main{padding-left:6.5rem}
 .vidro{background:rgba(20,14,34,.62);border-color:rgba(232,207,150,.28)}
 .ouro-txt{color:#e8cf96}.btn.ouro{background:linear-gradient(135deg,#e8cf96,#c9a95f);color:#2b2135}

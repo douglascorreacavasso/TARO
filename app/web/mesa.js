@@ -122,25 +122,34 @@ function rotuloDe(c) {
 function cartaNaMesa(c, i) {
   const p = APP.ini.pulsos.find(x => x.id === c.pulso);
   const fig = FIGURINHAS[c.gif] ? `<span class="figurinha fig-${esc(c.gif)}">${FIGURINHAS[c.gif]}</span>` : '';
-  return `<div class="cm cm2${i === MESA.sel ? ' sel' : ''}${c.brilho ? ' brilho-' + esc(c.brilho) : ''}" data-i="${i}" style="left:${c.x}px;top:${c.y}px;z-index:${c.z || (10 + i)};--giro:${c.giro}deg;--tam:${c.tamanho}">
+  return `<div class="cm cm2${i === MESA.sel ? ' sel' : ''}${c.pulso==='escuro'?' pulso-escuro':c.pulso==='claro'?' pulso-claro':c.brilho?' brilho-'+esc(c.brilho):''}" data-i="${i}" style="left:${c.x}px;top:${c.y}px;z-index:${c.z || (10 + i)};--giro:${c.giro}deg;--tam:${c.tamanho}">
      <div class="cm-corpo"><span class="n">${c.ordem}</span>${p ? `<span class="pulso p-${esc(p.id)}">${esc(p.letra)}${c.intensidade && p.intensidade ? c.intensidade : ''}</span>` : ''}
      <div class="${c.invertida ? 'inv' : ''}">${imgOuSvg(c.id)}</div>${fig}${c.nota ? '<span class="bilhete" title="' + esc(c.nota) + '">✎</span>' : ''}</div>
      ${rotuloDe(c) ? `<div class="rotulo">${rotuloDe(c)}${c.invertida ? ' <i>inv.</i>' : ''}</div>` : ''}
      ${(c.tags || []).length ? `<div class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
 }
+function estadoMesa(c) {
+ const ang=((Number(c.giro||0)+(c.invertida?180:0))%360+360)%360;
+ const pos=(ang>=45&&ang<135)||(ang>=225&&ang<315)?'lateral':ang>=135&&ang<225?'invertida':'normal';
+ return {pos,inv:c.pulso==='escuro'||(c.pulso!=='claro'&&pos==='invertida')};
+}
 function fichaMesa(c) {
   const k = APP.cartas.find(x => x.id === c.id);
   const tir = TODAS_TIRAGENS()[MESA.m.tiragem];
+  const e = estadoMesa(c);
   const nomePos = tir && tir.posicoes[c.ordem - 1] ? ': ' + tir.posicoes[c.ordem - 1] : '';
-  return `<h3>Carta ${c.ordem}${esc(nomePos)}</h3><b>${SIMBOLO_NAIPE[k.naipe] || ''} ${esc(k.nome)}</b>${c.invertida ? ' <span class="tag">invertida</span>' : ''}
-    <p>${esc(c.invertida ? k.invertido : k.normal)}</p>${k.meu_sentido ? `<p class="meu">Seu sentido: ${esc(c.invertida ? k.meu_invertido : k.meu_sentido)}</p>` : ''}
+  return `<h3>Carta ${c.ordem}${esc(nomePos)}</h3><b>${SIMBOLO_NAIPE[k.naipe] || ''} ${esc(k.nome)}</b><p class="sub">Posição física: ${e.pos} · Leitura: ${e.inv?'invertida / negativa':e.pos==='lateral'&&!c.pulso?'lateral / aberta':'positiva ou tradicional'} · ${k.naipe==='maiores'?'Arcano Maior: panorama geral':'Arcano Menor: detalhe específico'}</p>
+    <p>${esc(e.inv ? k.invertido : k.normal)}</p>${(e.inv?k.meu_invertido:k.meu_sentido) ? `<p class="meu">Seu sentido: ${esc(e.inv ? k.meu_invertido : k.meu_sentido)}</p>` : ''}
     <div class="linha">${APP.ini.pulsos.map(p => `<button class="opc${c.pulso === p.id ? ' on' : ''}" data-p="${esc(p.id)}"><span class="pulso p-${esc(p.id)}">${esc(p.letra)}</span> ${esc(p.nome)}</button>`).join('')}
       <button class="opc" data-p="">sem pulso</button></div>
     ${(APP.ini.pulsos.find(p => p.id === c.pulso) || {}).intensidade ? `<div class="linha">Intensidade: ${[1, 2, 3, 4, 5].map(n => `<button class="opc${c.intensidade === n ? ' on' : ''}" data-int="${n}">${n}</button>`).join('')}</div>` : ''}
-    <div class="linha">Brilho: ${[['', 'nenhum'], ['branco', 'branco'], ['escuro', 'escuro']].map(([v, t]) => `<button class="opc${(c.brilho || '') === v ? ' on' : ''}" data-br="${v}">${t}</button>`).join('')}</div>
+    <div class="linha">Efeito visual (sem alterar a leitura): ${[['', 'nenhum'], ['branco', 'luz'], ['escuro', 'sombra']].map(([v, t]) => `<button class="opc${(c.brilho || '') === v ? ' on' : ''}" data-br="${v}">${t}</button>`).join('')}</div>
     <div class="linha">Figurinha: <button class="opc${!c.gif ? ' on' : ''}" data-gif="">nenhuma</button>${Object.entries(FIGURINHAS).map(([k2, e]) => `<button class="opc fig-esc${c.gif === k2 ? ' on' : ''}" data-gif="${k2}" title="${k2}">${e}</button>`).join('')}</div>
     <div class="linha">Etiquetas: ${(c.tags || []).map((t, j) => `<span class="tag-x">${esc(t)} <button data-tx="${j}" title="tirar">×</button></span>`).join('')}
-      <input id="mTag" maxlength="30" placeholder="nova etiqueta + Enter" style="min-width:10rem;width:auto"></div>
+      <input id="mTag" maxlength="30" placeholder="Escreva sua etiqueta" style="min-width:0;width:auto"><button class="btn s" id="mTagAdd">Adicionar</button></div>
+    <label for="mNota">Minha descrição desta carta na tiragem</label><textarea id="mNota" maxlength="500">${esc(c.nota||'')}</textarea><button class="btn s" id="mNotaSalvar">Guardar descrição</button>
+    <label for="mSentido">Meu significado pessoal (${e.inv?'invertido':'normal'})</label><textarea id="mSentido" maxlength="500">${esc((e.inv?k.meu_invertido:k.meu_sentido)||'')}</textarea><button class="btn s" id="mSentidoSalvar" ${APP.perfil==='visitante'?'disabled':''}>Salvar no aprendizado</button>
+    <div class="linha"><button class="opc" id="mLado">Posicionar de lado</button><button class="opc" id="mInverter">Inverter fisicamente</button><button class="opc" id="mPe">Posicionar em pé</button></div>
     <div class="area-processar"><button class="btn ouro grande" id="mProcessar">Processar resposta da mesa</button><p class="sub">Depois de marcar pulso, brilho e observações, clique aqui para o programa ler a mesa e sugerir a resposta.</p></div>
     ${c.nota ? `<p class="bilhete-txt">Anotação: ${esc(c.nota)}</p>` : ''}<p class="sub">Tirada às ${esc(c.t)} · giro ${Math.round(c.giro)}° · tamanho ${Number(c.tamanho).toFixed(1)}</p>`;
 }
@@ -315,10 +324,14 @@ function ligarFicha() {
   const procV = $('#mProcessarVazio');
   if (procV) procV.onclick = () => processarMesa();
   const t = $('#mTag');
-  if (t) t.onkeydown = e => {
-    if (e.key === 'Enter' && t.value.trim()) { guardarPasso(); const cc = c(); cc.tags = cc.tags || []; if (cc.tags.length >= 8) return avisar('No máximo 8 etiquetas por carta.', true); cc.tags.push(t.value.trim().slice(0, 30)); MESA.focoTag = true; mudou(); }
-    if (e.key === 'Escape') t.blur();
-  };
+  const addTag=()=>{if(!t||!t.value.trim())return;const cc=c();cc.tags=cc.tags||[];if(cc.tags.length>=8)return avisar('No máximo 8 etiquetas por carta.',true);guardarPasso();cc.tags.push(t.value.trim().slice(0,30));MESA.focoTag=true;mudou();};
+  if(t)t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addTag();}if(e.key==='Escape')t.blur();};
+  if($('#mTagAdd'))$('#mTagAdd').onclick=addTag;
+  const nota=$('#mNota'); if(nota){nota.oninput=()=>{c().nota=nota.value;mudou(false,false);};$('#mNotaSalvar').onclick=()=>seguro(async()=>{c().nota=nota.value;await mudou(true,false);avisar('Descrição guardada.');});}
+  if($('#mSentidoSalvar'))$('#mSentidoSalvar').onclick=()=>seguro(async()=>{const cc=c(), inv=estadoMesa(cc).inv, txt=$('#mSentido').value;await api('meu_sentido',{carta:cc.id,invertida:inv,texto:txt});const k=APP.cartas.find(x=>x.id===cc.id);k[inv?'meu_invertido':'meu_sentido']=txt;avisar('Significado pessoal guardado no perfil.');});
+  if($('#mLado'))$('#mLado').onclick=()=>{guardarPasso();c().giro=90;c().invertida=false;mudou();};
+  if($('#mInverter'))$('#mInverter').onclick=()=>acaoMesa('inverter');
+  if($('#mPe'))$('#mPe').onclick=()=>{guardarPasso();c().giro=0;c().invertida=false;mudou();};
   if (MESA.focoTag && t) { t.focus(); MESA.focoTag = false; }
 }
 function selarMesa() {
@@ -348,6 +361,7 @@ async function processarMesa() {
   const b=$('#mProcessar')||$('#mProcessarVazio');if(b){b.disabled=true;b.textContent='Processando…';}
   try {
     if($('#mPergunta')) MESA.m.pergunta=$('#mPergunta').value;
+    await mudou(true,false);
     const entrada=JSON.parse(JSON.stringify(MESA.m));
     MESA.leitura=await api('ler_mesa',{dados:entrada});
   } catch(e){avisar(e.message,true);return;}
@@ -375,17 +389,17 @@ function htmlLeitura() {
       ${MESA.m.treino ? `<div class="campo-correta"><span>Treino · resposta correta</span><b>${esc(MESA.m.correta || '(não escrita)')}</b><em>compare com o que as cartas disseram</em></div>` : ''}
       ${L.sim_nao ? `<div class="resp ${L.sim_nao.resposta}">Sim ou não pelas cartas: <b>${SN[L.sim_nao.resposta]}</b><div class="sub">${esc(L.sim_nao.conta)}</div></div>` : ''}
       ${L.resumo.length ? `<ul class="resumo-lista">${L.resumo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="sub">Com 3 cartas ou mais aparecem os padrões da tiragem (maiores, elementos, invertidas, corte, números).</p>'}
-      <div class="mini-fila">${L.cartas.map(x => `<div class="mini${x.invertida ? ' inv' : ''}" title="${esc(x.nome)}">${imgOuSvg(x.id)}<small>${x.ordem}. ${esc(x.nome)}</small></div>`).join('')}</div>
+      <div class="mini-fila">${L.cartas.map(x => `<div class="mini${x.invertida_visual ? ' inv' : ''}" title="${esc(x.nome)}">${imgOuSvg(x.id)}<small>${x.ordem}. ${esc(x.nome)}</small></div>`).join('')}</div>
       <p class="aviso">Leitura para reflexão; não é certeza.</p></div>`
     : `<div class="vidro painel leitura-carta aparece" data-chave="${MESA.passo}">
-      <div class="lc-img${c.invertida ? ' inv' : ''}">${imgOuSvg(c.id)}</div>
+      <div class="lc-img${c.invertida_visual ? ' inv' : ''}" style="--giro-leitura:${Number(c.giro_fisico||0)}deg">${imgOuSvg(c.id)}</div>
       <div><div class="pos">${c.ordem}. ${esc(c.posicao)}</div><h2>${SIMBOLO_NAIPE[c.naipe] || ''} ${esc(c.nome)}${c.invertida ? ' <span class="tag">invertida</span>' : ''}</h2>
-        ${c.astro ? `<p class="sub">${esc(c.astro)}</p>` : ''}<p class="sentido">${esc(c.sentido)}</p>
+        <p class="sub">${c.escopo==='geral'?'Arcano Maior · todos os aspectos da questão':'Arcano Menor · especificação'} · ${esc(c.orientacao_fisica||'')} · ${SN[c.sim_nao]||''}</p>${c.astro ? `<p class="sub">${esc(c.astro)}</p>` : ''}<p class="sentido">${esc(c.sentido)}</p>
         ${c.manual ? `<div class="area-txt"><b>No manual do baralho:</b> ${esc(c.manual)}</div>` : ''}
         ${c.meu_sentido ? `<div class="meu">Seu sentido: ${esc(c.meu_sentido)}</div>` : ''}
         <table class="areas">${Object.entries(NOME_AREA).map(([k, nm]) => c.areas && c.areas[k] ? `<tr><td>${nm}</td><td>${esc(c.areas[k])}</td></tr>` : '').join('')}</table>
         ${c.tags.length ? `<div class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}${c.nota ? `<p class="bilhete-txt">Sua anotação: ${esc(c.nota)}</p>` : ''}
-        ${htmlSimbolos(c)}${c.pulso ? `<p class="sub">Pulso marcado: ${esc(c.pulso)}</p>` : ''}${c.brilho ? `<p class="sub">Brilho ${esc(c.brilho)}</p>` : ''}</div></div>`;
+        ${htmlSimbolos(c)}${c.pulso ? `<p class="sub">Pulso marcado: ${esc(c.pulso)}</p>` : ''}${c.brilho ? `<p class="sub">Efeito visual ${esc(c.brilho)}</p>` : ''}</div></div>`;
   return `<div class="leitura-trilha">${pontos}</div>${corpo}
     <div class="linha" style="justify-content:center"><button class="btn s" id="lAnt"${MESA.passo ? '' : ' disabled'}>◀ Anterior</button>
       <button class="btn" id="lProx">${fim ? 'Ler de novo do começo' : MESA.passo === n - 1 ? 'Ver o resumo final ▶' : 'Próxima carta ▶'}</button></div>`;

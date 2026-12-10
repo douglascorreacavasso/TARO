@@ -124,7 +124,7 @@ APP.abrir.ajuda = async () => {
     <ol class="baloes">
       <li><b>Início:</b> escolha quem vai à mesa. <i>Visitante</i> não grava nada. Outra pessoa entra só com apelido.</li>
       <li><b>Mesa livre:</b> o seu baralho físico. Digite a carta que saiu (<b>10 co</b> = Dez de Copas, <b>18</b> = A Lua, <b>rainha es</b>), Enter põe na mesa, Tab marca invertida. Arraste com o mouse. Teclas: G gira 90°, I inverte, T aumenta, A anota, Z desfaz, Delete tira, 1 a 4 marcam o pulso.</li>
-      <li><b>Pulsos:</b> claro (C) = sim, escuro (E) = não, vermelho (V) = emoção forte com intensidade 1 a 5, dourado (D) = em teste. Crie pulsos novos em Config.</li>
+      <li><b>Pulsos:</b> claro (C) = sim, escuro (E) = não e sentido invertido (sem girar a carta), vermelho (V) = intensidade variável 1 a 5, sem voto fixo, dourado (D) = em teste. Carta de lado: orientação independente, sem voto fixo; Maiores abrangem todos os aspectos da pergunta e Menores detalham. Crie pulsos novos em Config.</li>
       <li><b>Sem repor:</b> a mesa conta as cartas que já saíram e mostra as chances do que falta. Marque <b>Embaralhei de novo</b> quando embaralhar.</li>
       <li><b>Selar:</b> se a pergunta tem resposta conferível, sele com SIM/NÃO e a data. No dia, a <b>Agenda</b> pergunta: caiu ou não caiu.</li>
       <li><b>Treino:</b> o programa tranca o alvo antes do play e mostra a impressão. Você tira as cartas, sela o palpite com a confiança e só então vê o alvo. A impressão confere que nada mudou.</li>

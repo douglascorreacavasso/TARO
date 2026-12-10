@@ -33,7 +33,7 @@ def contexto(cartas,tema,pergunta=''):
     linhas=[]
     for i,c in enumerate(cartas):
         base=c.get('sentido') or c.get('invertido' if c.get('invertida') else 'normal','')
-        linhas.append({'posicao':c.get('posicao') or i+1,'carta':c['nome'],'sentido':c.get('areas',{}).get(area) or base,'sentido_base':base,'pessoal':c.get('meu_sentido',''),'fonte':c.get('areas',{}).get('fonte','Banco TARÔ'),'astro':c.get('astro','')})
+        linhas.append({'posicao':c.get('posicao') or i+1,'carta':c['nome'],'sentido':c.get('meu_sentido') or (base if c.get('escopo')=='geral' else c.get('areas',{}).get(area) or base),'escopo':c.get('escopo',''),'areas':c.get('areas',{}) if c.get('escopo')=='geral' else {},'sentido_base':base,'pessoal':c.get('meu_sentido',''),'fonte':c.get('areas',{}).get('fonte','Banco TARÔ'),'astro':c.get('astro','')})
     pares=relacoes(cartas)
     return {'tema':tema,'area':area,'sugestoes':sugeridos,'ambiguo':len(sugeridos)>1,'cartas':linhas,'relacoes':pares,'composicao':composicao(cartas,pares),'aviso':'Relações simbólicas, não previsão factual. Questões médicas, jurídicas ou financeiras exigem orientação profissional.'}
 
