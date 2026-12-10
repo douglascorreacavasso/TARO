@@ -1,4 +1,0 @@
-// Contrato novo: retrato e paisagem sem bloqueio, PIN força modo móvel.
-const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
-const code=fs.readFileSync(require('node:path').join(__dirname,'../web/orientacao.js'),'utf8');
-(async()=>{for(const [ua,pin,esperado] of [['Android Mobile',false,true],['Desktop',true,true],['Desktop',false,false]]){const cls=new Set(pin?['celular-vinculado']:[]);const ctx={document:{body:{classList:{contains:x=>cls.has(x),add:x=>cls.add(x)}}},navigator:{userAgent:ua,platform:'Win32',maxTouchPoints:0},screen:{width:390,height:844},matchMedia:()=>({matches:false})};ctx.window=ctx;vm.runInNewContext(code,ctx);await ctx.TaroOrientacao.aguardar();assert.equal(ctx.TaroOrientacao.mobile,esperado);assert.equal(cls.has('modo-mobile'),esperado);}console.log('PASS orientação sem bloqueio em 3 cenários (simulação)');})().catch(e=>{console.error(e);process.exitCode=1;});

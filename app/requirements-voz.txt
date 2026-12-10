@@ -1,2 +1,0 @@
-# Ambiente desktop separado; modelos precisam ser provisionados localmente.
-faster-whisper>=1.1,<2

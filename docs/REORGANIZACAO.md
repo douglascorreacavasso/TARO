@@ -1,8 +1,0 @@
-# Revisão 4 — estrutura de distribuição
-
-- A raiz abre a edição pública por `index.html`; a interface canônica fica em `app/web/`, usada também pelo servidor local. Não existe segunda cópia integral da interface.
-- `INICIAR.bat`, `INICIAR_CELULAR.bat` e `iniciar.sh` ficam na raiz. Preferem executável já instalado, senão preparam ambiente de execução do código-fonte. O bootstrap Windows tenta instalar Python via winget quando necessário; Linux/macOS exigem Python no modo fonte. O instalador nativo incorpora Python.
-- O workflow de tag v* compila por plataforma e publica no GitHub Releases se todos os jobs passarem. O botão público consulta a última release no endereço padrão GitHub Pages; para domínio próprio, configure `app/web/release.json`.
-- A versão anterior permanece intacta. Antes de migrar, faça backup de DADOS, SAIDA, baralhos e grafos. Se os dados estavam em PROGRAMA_V1/DADOS, mantenha-os fora do repositório e aponte TARO_HOME para o diretório pai. Não publique dados privados.
-- Não há executável nativo compilado neste ZIP. Windows ARM64 e Linux ARM64 não estão cobertos pela matriz atual; downloads só aparecem para assets publicados. OCR/voz externos e GEP oficial não estão completos. Testes de navegador real, instalação, assinatura e publicação estão pendentes.
-- Testados após a reorganização: servidor local HTTP e recursos estáticos; referências HTML; igualdade do motor web com fontes; sintaxe JS; revisão API, oficina, isolamento R4, evolução estatística, geometria (1.000 quadriláteros). A regressão histórica de baralhos excedeu o tempo em uma tentativa anterior; a execução HTTP por PIN não foi reconfirmada nesta rodada. Não se declara conclusão integral dos 30 motores.
