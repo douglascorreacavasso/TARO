@@ -36,6 +36,10 @@ As imagens abaixo foram extraídas da documentação anterior do arquivo TAROT, 
 
 `app/` contém código ativo revisado; `app/web/` é a interface única compartilhada por desktop e navegador; `index.html` na raiz abre a versão pública. Para reconstruí-la, execute `python construir_web.py` dentro de `app`. Consulte `docs/VALIDACAO.md` para limites e resultados. Este pacote não contém backups, dados pessoais ou acervo privado do RAR. Mantenha seu arquivo original e integre o código ativo com backup. Não substitua nem apague `DADOS/`, pastas de mídia, núcleo comum ou arquivos de grafo existentes.
 
+### Orientação no celular
+
+O funcionamento aprovado continua aceitando retrato e paisagem. Quando for desejável exigir a tela horizontal, abra a aplicação com `?paisagem=1` no endereço ou chame `TaroOrientacao.ativarPaisagem()`. Esse modo adicional mostra a orientação acessível, tenta tela cheia quando a pessoa toca no botão e libera a interface após o aparelho ficar na horizontal.
+
 Contato: preencher e-mail autorizado para publicação. Licença: a definir pelo autor. O uso de imagens de terceiros precisa ser autorizado; não publique baralhos proprietários.
 
 ## Rodada 3 — motores e dependências
