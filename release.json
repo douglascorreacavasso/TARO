@@ -1,10 +1,10 @@
 {
-  "status": "candidato_testado_ci",
   "arch": "x64",
+  "bytes": 30864420,
+  "source_commit": "8e759436977ca941a61be134d65b3fcfbad0f02b",
+  "status": "candidato_testado_ci",
   "os": "windows",
-  "bytes": 30864362,
-  "version": "2.0.1",
-  "source_commit": "7b98dd861b9a98b1e5e18588ed1ac8756a175e7a",
-  "sha256": "ced7bda2760db68fa7fa70b1938478b7cf0de4aaca8af67397b7f19e87b3adb3",
-  "artifact": "Instalar_Windows.exe"
+  "sha256": "1d1913b3b5c92e2b682650d736c5314dd465ffaebe9f49b2620b8e88a3b1b11d",
+  "artifact": "Instalar_Windows.exe",
+  "version": "2.0.1"
 }
