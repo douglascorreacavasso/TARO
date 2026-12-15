@@ -216,8 +216,9 @@ class Programa:
                 if p=='/__taro_health' and self._local():return self._responder(200,{'programa':'tarot'})
                 root=pathlib.Path(prog.aqui)/'web'
                 if p.startswith('/saida/'):root=pathlib.Path(prog.saida);p=p[7:]
-                f=(root/p.lstrip('/')).resolve() if p!='/' else root/'index.html'
-                if not f.is_relative_to(root.resolve()) or not f.is_file():return self._responder(404,{'erro':'Não encontrado'})
+                root=root.resolve()
+                f=(root/(p.lstrip('/') if p!='/' else 'index.html')).resolve()
+                if not f.is_relative_to(root) or not f.is_file():return self._responder(404,{'erro':'Não encontrado'})
                 conteudo=f.read_bytes()
                 if f.name=='index.html' and not self._local():
                     conteudo=conteudo.replace(b'<body>',b'<body class="celular-vinculado">',1)
