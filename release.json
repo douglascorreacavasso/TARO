@@ -1,10 +1,10 @@
 {
-  "version": "2.0.1",
-  "bytes": 30865149,
-  "source_commit": "25e57ca75f0548b1d9f023ecb8e1f4c60261abf1",
-  "arch": "x64",
   "status": "candidato_testado_ci",
-  "sha256": "d29027ea8e3bdf41e9c3a2932620e173198e24043eb24143d355d3787fdaf6f4",
+  "arch": "x64",
   "os": "windows",
+  "bytes": 30864362,
+  "version": "2.0.1",
+  "source_commit": "7b98dd861b9a98b1e5e18588ed1ac8756a175e7a",
+  "sha256": "ced7bda2760db68fa7fa70b1938478b7cf0de4aaca8af67397b7f19e87b3adb3",
   "artifact": "Instalar_Windows.exe"
 }
