@@ -11,7 +11,7 @@ if '--executavel' in sys.argv:
 if sys.platform=='win32':
  if arch!='x64':raise SystemExit('Windows ARM64 ainda não suportado pelo pipeline')
  iscc=shutil.which('ISCC.exe') or str(Path(os.environ.get('ProgramFiles(x86)','C:/Program Files (x86)'))/'Inno Setup 6'/'ISCC.exe')
- versao=os.environ.get('GITHUB_REF_NAME','2.0.0-dev').removeprefix('v')
+ versao=os.environ.get('TARO_PACKAGE_VERSION',os.environ.get('GITHUB_REF_NAME','2.0.0-dev')).removeprefix('v')
  import re
  if not re.fullmatch(r'[0-9A-Za-z.-]{1,40}',versao):versao='2.0.0-dev'
  subprocess.run([iscc,'/DAppVersion='+versao,str(HERE/'windows.iss')],check=True)
