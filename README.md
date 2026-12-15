@@ -12,7 +12,7 @@ O projeto oferece mesa livre, tiragens, biblioteca, manual de baralhos, treino, 
 
 ## Instalação e dependências
 
-O núcleo portátil não exige bibliotecas externas para iniciar e consultar cartas. Para QR Code e exportação DOCX opcional, `python -m pip install -r requirements-opcionais.txt`. OCR precisa de Tesseract (variável `TARO_TESSERACT`) e idiomas; voz local exige recursos externos do projeto original. Esses componentes não vieram completos no RAR. A área de download web está pronta para links de releases reais, mas **não há instaladores compilados nem publicados**. O arquivo `release.json` usa valores nulos para não apresentar downloads fictícios.
+O núcleo portátil não exige bibliotecas externas para iniciar e consultar cartas. Para QR Code e exportação DOCX opcional, `python -m pip install -r requirements-opcionais.txt`. OCR precisa de Tesseract (variável `TARO_TESSERACT`) e idiomas; voz local exige recursos externos do projeto original. Esses componentes não vieram completos no RAR. O [instalador único Windows x64](Instalar_Windows.exe) está na raiz, candidato de empacotamento 2.0.1, com Python incorporado. A edição web continua acessível no index e oferece o mesmo EXE no botão Baixar programa. [CI Windows aprovada](https://github.com/douglascorreacavasso/TARO/actions/runs/49486817151): instalação, atualização entre duas versões de empacotamento, reparo, resposta HTTP e HTML do executável instalado, desinstalação, preservação de fixture e sincronização do bundle web. Requer WebView2 Runtime para janela; voz, OCR e acervo proprietário opcionais não incorporados. Sem assinatura digital, GUI e celular físicos, rollback e migração real de versões anteriores não homologados.
 
 ## Como usar
 
