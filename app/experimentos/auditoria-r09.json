@@ -1,0 +1,19 @@
+{
+  "blocos_treino": 40,
+  "reserva": {
+    "blocos": 60,
+    "aceitas": 1930,
+    "abstencoes": 470,
+    "brier_candidato": 0.18811391742298336,
+    "brier_nulo_nativo": 0.18762953367875648,
+    "brier_declarado_nas_mesmas_linhas": null
+  },
+  "modalidade_nova": {
+    "blocos": 15,
+    "aceitas": 0,
+    "abstencoes": 600,
+    "brier_candidato": null,
+    "brier_nulo_nativo": null,
+    "brier_declarado_nas_mesmas_linhas": null
+  }
+}

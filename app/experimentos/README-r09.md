@@ -1,0 +1,5 @@
+# R09: auditoria offline de confiança
+
+TARO: confiança ordinal de 1 a 5 não é porcentagem. Executar de app/. O sorteio nativo não foi substituído, então métricas podem variar na reexecução. Nesta execução, 1.930 aceitas, 470 abstenções; Brier 0,188114 vs 0,187630 do acaso conhecido.
+
+O script `PYTHONPATH=. python experimentos/auditar_r09.py` usa os fluxos nativos de bloco e verifica igualdade de acertos e métricas nativas. Roda apenas com fixtures sintéticas e independência entre escolhas e alvos. O estimador retrospectivo por faixa é suavizado para a referência nula, não altera o fluxo de sorteio, nunca indica alvos, não usa dados reais, não testa proteção criptográfica e não implica fenômenos sobrenaturais. O auditor exige bloco completo, compara 40 blocos de treino a 60 de reserva, e abstém-se para menos de 60 observações em 6 blocos ou quando a série é incompatível. Todos os 600 registros da modalidade inédita foram recusados. Brier comparado nas mesmas linhas aceitas, menor é melhor. Sem promoção: a referência nula forte ficou ligeiramente melhor. Não há integração na interface nem homologação de instalador.
