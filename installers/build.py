@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1];P=ROOT/'app';HERE=ROOT/'installers';OUT
 arch='arm64' if platform.machine().lower() in ('arm64','aarch64') else 'x64'
 # Reaproveita o desenho do ícone original: mesma paleta e geometria.
 icon=P/'web/icone.ico'
-subprocess.run([sys.executable,'-m','PyInstaller' ,'--noconfirm','--clean','--onefile','--name','TARO',*(['--windowed','--icon',str(icon),'--collect-submodules','webview'] if sys.platform=='win32' else []),'--add-data','web:web','--collect-submodules','qrcode','--collect-submodules','taro','main.py'],cwd=P,check=True)
+subprocess.run([sys.executable,'-m','PyInstaller' ,'--noconfirm','--clean','--onefile','--name','TARO',*(['--windowed','--icon',str(icon),'--collect-submodules','webview'] if sys.platform=='win32' else []),'--add-data','web:web','--add-data','taro/cain_r24:taro/cain_r24','--add-data','taro/cain_estudo_graph.cjs:taro','--collect-submodules','qrcode','--collect-submodules','taro','main.py'],cwd=P,check=True)
 if '--executavel' in sys.argv:
  print('Executável criado em',P/'dist');sys.exit(0)
 if sys.platform=='win32':

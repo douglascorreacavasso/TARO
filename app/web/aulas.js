@@ -8,6 +8,24 @@
     licaoAtual = lid || '';
     const r = await api('aulas', {licao: licaoAtual || null});
     $('#aba-aulas').innerHTML = r.html + '<p><a class="btn s" href="manual.html#catalogo-tiragens" target="_blank" rel="noopener">Catálogo de tiragens: posições e instruções</a></p><details><summary>Prática do aprendiz — acervo e leitura</summary><ol><li>Abra a biblioteca e verifique se cartas e páginas do manual estão separadas.</li><li>Identifique uma carta pelo naipe e marque dois símbolos, indicando a fonte.</li><li>Escolha uma tiragem, confira a ordem das posições e processe uma leitura.</li><li>Registre uma anotação na agenda e compare o retorno sem alterar a leitura antiga.</li></ol><p>Atividade prática: não concede XP por si só.</p></details>'; 
+    if(!window.TARO_WEB && !document.body.classList.contains("celular-vinculado") && !licaoAtual && APP.perfil!=="visitante") {
+      const panel=document.createElement("section");panel.className="vidro painel";panel.id="cain-estudo";
+      panel.innerHTML='<h2>CAIN R24 · Estudo de cartas</h2><p class="sub">Compare a classificação e crie uma narrativa fictícia com os nomes das cartas. Não é previsão, orientação clínica ou aposta.</p><select id="cain-tema"><option value="naipes">Naipes</option><option value="arcano">Arcanos e naipes</option><option value="contraste">Contraste entre naipes</option></select><button class="btn" id="cain-gerar">Criar exercícios variados</button><p role="status" id="cain-status"></p><div id="cain-result"></div>';
+      $("#aba-aulas").prepend(panel);
+      const status=$("#cain-status"),results=$("#cain-result"),button=$("#cain-gerar");
+      function el(tag,text){const x=document.createElement(tag);x.textContent=text||"";return x;}
+      button.onclick=async()=>{button.disabled=true;results.replaceChildren();status.textContent="Gerando...";
+       try{const r=await api("cain_estudo",{theme:$("#cain-tema").value,n:3});status.textContent=r.variants.length+" exemplos de estudo";
+       for(const v of r.variants){const card=el("div","");card.className="vidro painel";card.append(el("h3",v.source));
+       const display=v.cards.slice().reverse();card.append(el("p",display.map(x=>x.nome).join(" · ")));
+       if(v.id){const sels=[];for(const target of v.cards){card.append(el("label","Localize o grupo: "+target.naipe));const sel=el("select","");const empty=el("option","Escolha");empty.value="";sel.append(empty);for(const x of display){const o=el("option",x.nome);o.value=x.id;sel.append(o)}card.append(sel);sels.push(sel)}
+       const check=el("button","Conferir classificação");check.className="btn";check.onclick=async()=>{try{const a=await api("cain_estudo_responder",{id:v.id,picks:sels.map(s=>s.value)});status.textContent="Classificação: "+a.score+"/3 (catálogo de cartas)."}catch(e){status.textContent=e.message}};
+       const yes=el("button","Útil para estudo"),no=el("button","Não útil");yes.className=no.className="btn s";
+       for(const [b,u] of [[yes,true],[no,false]])b.onclick=async()=>{yes.disabled=no.disabled=true;try{await api("cain_estudo_feedback",{id:v.id,useful:u});status.textContent="Preferência educativa salva na memória CAIN."}catch(e){status.textContent=e.message;yes.disabled=no.disabled=false}};
+       card.append(check,yes,no)}else{card.append(el("p",v.cards.map(x=>x.nome+" = "+x.naipe).join(" · ")))}
+       card.append(el("p","Exercício criativo: escreva uma cena fictícia contendo um objeto, uma escolha e uma mudança, inspirada apenas nos três nomes. Crie duas versões sem afirmar nada sobre o futuro de ninguém."));results.append(card)}
+       }catch(e){status.textContent=e.message}finally{button.disabled=false}};
+    }
     window.scrollTo(0, 0);
   }
   APP.abrir.aulas = () => abrirAulas(licaoAtual);

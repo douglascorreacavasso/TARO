@@ -1,0 +1,6 @@
+# CAIN Studio R24 – candidato TARO 2.0.2
+Integração opt-in em Aulas, para classificar cartas do catálogo existente e compor cenas fictícias. O exercício conhecido funciona sem CAIN; para ampliar a quantidade de exemplos, R24 busca novas combinações, com verificação independente de cada carta/naipe, sequência, estado e recibo. Se o motor não estiver disponível, preserva o exercício conhecido. Não faz previsões, apostas, terapia ou interpretação de pessoas. Somente desktop local.
+ 
+Memória: SQLite dedicado cain-r24/taro-study.sqlite, perfil lógico e tema separados, grafo R17 recomposto de avaliações explícitas de preferência educativa. Não é treinamento de rede neural, causal, saúde, nem atividade/pulso do mundo 3D. Nenhuma fusão dos dados do núcleo TARO. O Node local é necessário para variações; visitantes não gravam memória.
+ 
+Validação: 18 verificações locais, incluindo servidor HTTP isolado, classificação correta/incorreta, feedback, duplicidade, separação perfil/tema, caminho conhecido sem DB. A instalação 1.0.0 usa AppId DouglasCorreaCavasso.TARO; o instalador atual do repositório usa TARO.Douglas.Cavasso. Não substituir sobre a instalação antiga até provar migração e rollback. Nenhum instalador 2.0.2 publicado; metadados release.json antigos não modificados.
