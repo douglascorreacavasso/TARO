@@ -15,3 +15,4 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r app/requirements-desktop.txt
       - run: python app/testes/teste_cain_estudo.py
+      - run: python app/testes/teste_migration_contract.py
