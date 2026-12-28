@@ -31,7 +31,7 @@ from taro.biblioteca import Biblioteca  # noqa: E402
 from taro.cartas import POR_ID as C_IDS  # noqa: E402
 
 PORTA = int(os.environ.get('TARO_PORTA', '47874'))
-ACOES_SO_NO_PC = {'celular_info', 'grafo_intercambio'}      # 07/12: pelo celular (porta de rede) voltam 403: o celular não precisa ver o PIN dele mesmo
+ACOES_SO_NO_PC = {'celular_info', 'grafo_intercambio', 'cain_estudo', 'cain_estudo_responder', 'cain_estudo_feedback'}      # 07/12: pelo celular (porta de rede) voltam 403: o celular não precisa ver o PIN dele mesmo
 
 
 def _abrir_manual():
@@ -61,7 +61,7 @@ class ProgramaTaro(Programa):
             self.gep_treino = GrafoLocal(self.dados, 'motor_treino')
         self.taro = Taro(self.dados, self.gep, self.gep_treino)
         if PORTATIL:
-            B.PASTA = os.environ.get('TARO_BARALHOS_PASTA', B.PASTA if sys.platform=='win32' and os.path.isdir(B.PASTA) else os.path.join(self.dados, 'baralhos'))
+            B.PASTA = os.environ.get('TARO_BARALHOS_PASTA') or (B.PASTA if sys.platform=='win32' and os.path.isdir(B.PASTA) else os.path.join(self.dados, 'baralhos'))
             B.TRAVAS = os.path.join(self.dados, '_travas')
             os.makedirs(B.PASTA, exist_ok=True)
         B.IMPORTADOS = os.path.join(self.dados, 'baralhos_importados')
@@ -212,6 +212,18 @@ class ProgramaTaro(Programa):
         trancado = pf not in ('visitante', 'doug') and T.tem_senha(pf) and (sessao_perfil, pf) not in self.liberados
         if trancado and ac not in ('inicio', 'cartas', 'perguntas'):
             raise ValueError('Este perfil tem senha: escolha o perfil no Início e digite a senha.')
+        if ac in ('cain_estudo','cain_estudo_responder','cain_estudo_feedback'):
+            if sys.platform=='emscripten':raise PermissionError('Ação exclusiva do PC.')
+            if pf!='visitante' and not any(p.get('id')==pf for p in T.perfis()):raise ValueError('Perfil inexistente.')
+            from taro import cain_estudo as CE
+            if ac=='cain_estudo':
+                theme=d.get('theme','naipes');n=d.get('n',3)
+                if theme not in CE.THEMES or type(n) is not int or not 1<=n<=3:raise ValueError('Opções inválidas.')
+                try:rows=CE.variants(self.dados,pf,theme,n)
+                except (ValueError,OSError,ImportError):rows=CE.variants(self.dados,pf,theme,1)
+                return {'variants':rows}
+            if ac=='cain_estudo_responder':return CE.answer(self.dados,pf,d.get('id'),d.get('picks'))
+            return CE.feedback(self.dados,pf,d.get('id'),d.get('useful'))
         if ac == 'inicio':
             r = T.inicio()
             vis = pf == 'visitante' or trancado
